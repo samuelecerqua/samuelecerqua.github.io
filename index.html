@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samuele Cerquaglia, Portfolio, Space Engineering</title>
-    <meta name="description" content="Portfolio of Samuele Cerquaglia, Space Engineering MSc student at Politecnico di Milano. Projects in spacecraft systems, orbital mechanics and telecommunications.">
-    <meta property="og:title" content="Samuele Cerquaglia, Portfolio">
-    <meta property="og:description" content="Space Engineering MSc student at Politecnico di Milano. Projects in spacecraft systems, orbital mechanics and telecommunications.">
+    <title>Samuele Cerquaglia | Space Engineering</title>
+    <meta name="description" content="Samuele Cerquaglia, MSc Space Engineering student at Politecnico di Milano. Space telecommunications and signal processing, spacecraft and mission design, AI in regulated processes, and cost and financial analysis.">
+    <meta name="author" content="Samuele Cerquaglia">
+    <meta property="og:title" content="Samuele Cerquaglia | Space Engineering">
+    <meta property="og:description" content="MSc Space Engineering student at Politecnico di Milano. Space telecommunications, spacecraft and mission design, AI in regulated processes, and cost and financial analysis.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://samuelecerqua.github.io/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
@@ -34,6 +36,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 5rem;
             font-size: 16px;
         }
 
@@ -44,6 +47,8 @@
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
         }
+
+        a { color: inherit; }
 
         /* ─── NAVIGATION ─── */
         nav {
@@ -218,14 +223,24 @@
             line-height: 1.7;
             color: var(--text-muted);
             max-width: 640px;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.2rem;
             opacity: 0;
             animation: fadeUp 0.8s ease forwards 0.6s;
         }
 
+        .hero-description.last {
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-description strong {
+            font-weight: 500;
+            color: var(--text);
+        }
+
         .hero-meta {
             display: flex;
-            gap: 3rem;
+            column-gap: 3rem;
+            row-gap: 1.2rem;
             flex-wrap: wrap;
             opacity: 0;
             animation: fadeUp 0.8s ease forwards 0.8s;
@@ -286,6 +301,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
+            align-items: start;
         }
 
         .edu-card {
@@ -309,8 +325,17 @@
 
         .edu-degree {
             font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+
+        .edu-dates {
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
             color: var(--text-muted);
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
         }
 
         .edu-detail {
@@ -323,6 +348,11 @@
             margin-top: 0.6rem;
         }
 
+        .edu-detail strong {
+            font-weight: 600;
+            color: var(--text);
+        }
+
         .edu-badge {
             display: inline-block;
             background: var(--accent);
@@ -333,7 +363,7 @@
             letter-spacing: 0.1em;
             padding: 0.25rem 0.65rem;
             border-radius: 3px;
-            margin-top: 0.8rem;
+            margin-top: 1rem;
         }
 
         /* ─── PROJECTS ─── */
@@ -349,8 +379,12 @@
             text-transform: uppercase;
             letter-spacing: 0.18em;
             color: var(--accent);
-            margin-bottom: 0.5rem;
+            margin-bottom: -0.5rem;
             margin-top: 1.5rem;
+        }
+
+        .project-category-label:first-child {
+            margin-top: 0;
         }
 
         .project-card {
@@ -393,6 +427,11 @@
             white-space: nowrap;
         }
 
+        .project-grade.status {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
         .project-institution {
             font-size: 0.82rem;
             font-weight: 500;
@@ -406,15 +445,51 @@
             line-height: 1.7;
         }
 
-        .project-description + .project-description {
+        .project-description + .project-description,
+        .project-description + .project-list {
             margin-top: 0.7rem;
+        }
+
+        .project-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .project-list li {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            padding-left: 1.1rem;
+            position: relative;
+        }
+
+        .project-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.7em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.6;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
         }
 
         .project-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin-top: 1rem;
         }
 
         .tag {
@@ -428,10 +503,95 @@
             color: var(--text-muted);
         }
 
+        .text-link {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(45, 74, 122, 0.3);
+            padding-bottom: 2px;
+            transition: border-color 0.3s ease, color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .text-link:hover {
+            color: var(--accent-light);
+            border-bottom-color: var(--accent-light);
+        }
+
+        .edu-footer {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.4rem;
+            margin-top: 1rem;
+        }
+
+        .edu-footer .edu-badge {
+            margin-top: 0;
+        }
+
+        /* ─── EXPERIENCE ─── */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exp-item {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            gap: 2.5rem;
+            padding: 1.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .exp-item:first-child {
+            padding-top: 0;
+        }
+
+        .exp-date {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            padding-top: 0.45rem;
+        }
+
+        .exp-location {
+            display: block;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            margin-top: 0.2rem;
+            opacity: 0.8;
+        }
+
+        .exp-role {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .exp-org {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin: 0.15rem 0 0.6rem;
+        }
+
+        .exp-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 760px;
+        }
+
         /* ─── SKILLS ─── */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 2rem;
         }
 
@@ -452,7 +612,7 @@
         .skill-list li {
             font-size: 0.9rem;
             color: var(--text-muted);
-            padding-left: 1rem;
+            padding-left: 1.4rem;
             position: relative;
         }
 
@@ -464,6 +624,12 @@
             font-weight: 600;
         }
 
+        .skill-level {
+            color: var(--text);
+            opacity: 0.55;
+            font-size: 0.82rem;
+        }
+
         .subsection-title {
             font-family: var(--serif);
             font-size: 1.15rem;
@@ -471,10 +637,14 @@
             margin-bottom: 1.2rem;
         }
 
+        .subsection {
+            margin-top: 3.5rem;
+        }
+
         /* ─── CERTIFICATIONS ─── */
         .cert-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 1.2rem;
         }
 
@@ -524,7 +694,7 @@
         /* ─── LANGUAGES ─── */
         .lang-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 1.5rem;
         }
 
@@ -593,6 +763,10 @@
             color: var(--text-muted);
         }
 
+        .community-note + .community-note {
+            margin-top: 0.6rem;
+        }
+
         .community-note strong {
             font-weight: 600;
             color: var(--text);
@@ -617,14 +791,15 @@
 
         .contact-section p {
             color: rgba(247, 245, 240, 0.6);
-            margin-bottom: 2.5rem;
+            margin: 0 auto 2.5rem;
             font-size: 1.05rem;
+            max-width: 620px;
         }
 
         .contact-links {
             display: flex;
             justify-content: center;
-            gap: 2rem;
+            gap: 1.2rem 2rem;
             flex-wrap: wrap;
         }
 
@@ -679,7 +854,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .reveal, .hero-label, .hero h1, .hero-description, .hero-meta {
+            .reveal, .hero-label, .hero h1, .hero-description, .hero-meta, .hero-portrait {
                 opacity: 1 !important;
                 transform: none !important;
                 animation: none !important;
@@ -742,12 +917,30 @@
                 padding: 4rem 1.5rem;
             }
 
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
             .project-card {
                 padding: 1.5rem;
             }
 
+            .exp-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .exp-date {
+                padding-top: 0;
+            }
+
+            .exp-location {
+                display: inline;
+                margin-left: 0.6rem;
+            }
+
             .hero-meta {
-                gap: 1.5rem;
+                column-gap: 1.8rem;
             }
 
             .contact-section {
@@ -761,13 +954,14 @@
     <!-- NAVIGATION -->
     <nav id="nav">
         <a href="#" class="nav-name">Samuele Cerquaglia</a>
-        <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
         </button>
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -777,15 +971,13 @@
     <header class="hero" id="about">
       <div class="hero-inner">
         <div class="hero-text">
-        <div class="hero-label">Space Systems · Telecommunications · Mission Design</div>
-        <!-- Previous headline, kept in case you want it back:
-             <h1>Engineering the future,<br>from <em>orbit</em> to <em>market.</em></h1> -->
+        <div class="hero-label">Space Engineering · Telecommunications · Space Economy</div>
         <h1><span class="hero-kicker">Portfolio of</span>Samuele<br>Cerquaglia</h1>
         <p class="hero-description">
-            Space Engineering MSc student at Politecnico di Milano, with a BSc in Aerospace Engineering from Sapienza (109/110). Technical focus on spacecraft systems, and telecommunications, with a growing focus extended by extracurricular coursework and independent-study.
+            Master’s student in Space Engineering at Politecnico di Milano, with a BSc in Aerospace Engineering from Sapienza University of Rome (109/110). My technical focus is space telecommunications and RF signal processing. Alongside it, I work on how AI can be adopted in regulated processes and on the cost and financial side of space programmes.
         </p>
-        <p class="hero-description" style="margin-top: -1.5rem;">
-            BSc thesis on NASA Mars Reconnaissance Orbiter radar data (SHARAD), supervised by Prof. P. Lombardo, Full Professor, Head of the RRSN Group and Chair of the ASI COSMO-SkyMed consulting group.
+        <p class="hero-description last">
+            BSc thesis on the SHARAD radar of NASA’s Mars Reconnaissance Orbiter, supervised by <strong>Prof. Pierfrancesco Lombardo</strong>. Planned MSc thesis on Integrated Sensing and Communication for LEO satellite systems, with <strong>Prof. Alfonso Farina</strong> as external supervisor.
         </p>
         <div class="hero-meta">
             <div class="hero-meta-item">
@@ -793,16 +985,12 @@
                 <span class="hero-meta-value">MSc Space Engineering</span>
             </div>
             <div class="hero-meta-item">
-                <span class="hero-meta-label">University</span>
-                <span class="hero-meta-value">Politecnico di Milano</span>
-            </div>
-            <div class="hero-meta-item">
                 <span class="hero-meta-label">Average grade</span>
-                <span class="hero-meta-value">28.8/30</span>
+                <span class="hero-meta-value">28.72/30</span>
             </div>
             <div class="hero-meta-item">
-                <span class="hero-meta-label">Based in</span>
-                <span class="hero-meta-value">Rome, Italy</span>
+                <span class="hero-meta-label">Available</span>
+                <span class="hero-meta-value">From March 2027</span>
             </div>
         </div>
         </div>
@@ -821,28 +1009,43 @@
         <div class="education-grid">
             <div class="edu-card reveal">
                 <div class="edu-institution">Politecnico di Milano</div>
-                <div class="edu-degree">MSc Space Engineering, 2025 to present</div>
+                <div class="edu-degree">MSc Space Engineering</div>
+                <div class="edu-dates">Sep 2025 – present · Milan</div>
                 <div class="edu-detail">
-                    Focus areas: Space System Engineering &amp; Operations, and telecommunications.
+                    Technical focus on space telecommunications. Relevant courses: Electromagnetics and Signal Processing for Spaceborne Applications (30/30); Satellite Communication and Positioning Systems (in progress).
                 </div>
                 <div class="edu-detail">
-                    Extracurricular coursework: Agile Project Management, AI and Industry, Alternative Finance, Private Scalable Initiatives.
+                    <strong>Planned thesis:</strong> Integrated Sensing and Communication (ISAC) for LEO satellite systems, with Prof. Alfonso Farina (former Senior VP and CTO of Selex ES; International Member, US National Academy of Engineering) as external supervisor.
                 </div>
-                <span class="edu-badge">Average 28.8/30</span>
+                <div class="edu-detail">
+                    Team projects in estimation and Kalman filtering, model-based space systems simulation (Simulink/Simscape) and structural FEM analysis (MSC Nastran/Femap).
+                </div>
+                <span class="edu-badge">Weighted average 28.72/30</span>
             </div>
             <div class="edu-card reveal">
                 <div class="edu-institution">Sapienza University of Rome</div>
-                <div class="edu-degree">BSc Aerospace Engineering, 2022 to 2025</div>
+                <div class="edu-degree">BSc Aerospace Engineering</div>
+                <div class="edu-dates">Sep 2022 – Jul 2025 · Rome</div>
                 <div class="edu-detail">
-                    Thesis: “Analysis of Temperature Effects on the Waveform of the SHARAD Radar System”, MATLAB-implemented chirp-signal filters and processing of real NASA Planetary Data System (PDS) data from the Mars Reconnaissance Orbiter.
+                    <strong>Thesis:</strong> “Analysis of Temperature Effects on the Waveform of the SHARAD Radar System”, supervised by Prof. Pierfrancesco Lombardo (Full Professor, Head of the RRSN Group, Chair of the ASI COSMO-SkyMed consulting group).
                 </div>
-                <span class="edu-badge">Final grade 109/110</span>
+                <div class="edu-detail">
+                    Implemented and compared six range-compression filters for the SHARAD chirp in MATLAB, using real NASA Planetary Data System data and temperature corrections from SHARAD telemetry. A Monte Carlo noise simulation with 10,000 realisations per filter showed that the matched filter maximises SNR, while weighted inverse filters give the best sidelobe suppression at a cost of 2.2 dB in SNR.
+                </div>
+                <div class="edu-detail">
+                    Relevant exams: Aerospace Telecommunication Systems (30/30); Business Economics and Organization (30/30 cum laude).
+                </div>
+                <div class="edu-footer">
+                    <span class="edu-badge">Final grade 109/110, on time</span>
+                    <a href="https://github.com/samuelecerqua/sharad-range-compression" class="text-link" target="_blank" rel="noopener">Read the thesis ↗</a>
+                </div>
             </div>
             <div class="edu-card reveal">
                 <div class="edu-institution">Liceo Classico Gaio Valerio Catullo</div>
-                <div class="edu-degree">Diploma of Classical Studies, 2017 to 2022</div>
+                <div class="edu-degree">Diploma of Classical Studies</div>
+                <div class="edu-dates">Sep 2017 – Jun 2022 · Monterotondo</div>
                 <div class="edu-detail">
-                    Rigorous training in humanistic subjects: Latin, Ancient Greek, philosophy.
+                    Classical curriculum in Latin, Ancient Greek and philosophy.
                 </div>
             </div>
         </div>
@@ -856,186 +1059,235 @@
         </div>
         <div class="projects-container">
 
-            <div class="project-category-label reveal">Engineering and technical</div>
+            <div class="project-category-label reveal">Space systems and engineering</div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Orbital Mechanics, Mission Design (Team)</div>
-                    <span class="project-grade">31/30 with honors</span>
-                </div>
-                <div class="project-institution">Politecnico di Milano</div>
-                <div class="project-description">
-                    Designed an interplanetary mission from Mercury to Asteroid 290999 under an Earth-flyby constraint and 2030–2060 launch, flyby and arrival windows, a 3D optimization problem where brute-force minimization over the temporal discretization is out of reach for normal PCs. Solved with Particle Swarm Optimization plus a custom strategy that intercepts the pseudo-pattern in the projection of the objects' spatial coordinates at coarse discretization, isolating a specific 3D temporal zone and refining the time discretization there.
-                </div>
-                <div class="project-description">
-                    Also designed a planetary mission around Earth, modelling second-order disturbances (third-body effects from the Moon, non-sphericity of Earth) and a Repeating Ground Track, followed by analysis of unfiltered real TLE data for two uncontrolled objects (“METEOR 2-6 DE”, “COSMOS 862”). Output: a 15-page LaTeX formal report.
-                </div>
-                <div class="project-tags">
-                    <span class="tag">MATLAB</span>
-                    <span class="tag">Astrodynamics</span>
-                    <span class="tag">PSO</span>
-                    <span class="tag">TLE Analysis</span>
-                    <span class="tag">LaTeX</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-head">
-                    <div class="project-name">Spacecraft Attitude Dynamics &amp; Control (Team)</div>
-                    <span class="project-grade">31/30 with honors</span>
-                </div>
-                <div class="project-institution">Politecnico di Milano</div>
-                <div class="project-description">
-                    Team design and MATLAB/Simulink simulation of a nadir-pointing MEO GNSS microsatellite mission, modelling errors inherent to sensors (horizon sensors, gyroscopes) and actuators (3-axis reaction wheels) with linear closed-loop control, plus algorithms for detumbling and slew manoeuvring. Output: a 21-page LaTeX formal report documenting pointing accuracy and stability results and the Monte Carlo analysis behind them.
-                </div>
-                <div class="project-tags">
-                    <span class="tag">MATLAB</span>
-                    <span class="tag">Simulink</span>
-                    <span class="tag">GNC</span>
-                    <span class="tag">Monte Carlo</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-head">
-                    <div class="project-name">Space Systems Engineering and Operations (Team)</div>
+                    <div class="project-name">Space Systems Engineering and Operations</div>
                     <span class="project-grade">28/30</span>
                 </div>
-                <div class="project-institution">Politecnico di Milano</div>
+                <div class="project-institution">Politecnico di Milano · Team project, team leader</div>
                 <div class="project-description">
-                    Led a team of 6 in the reverse-engineering and analysis of the Venus Climate Orbiter mission (VCO, also known as “Akatsuki”). The analysis is mostly top-down and system-by-system, with Telecommunications (TTMTC) and the Attitude and Orbit Control System (AOCS) as the best-presented subsystems.
+                    Led a team of 6 in the system-by-system reverse-engineering of JAXA’s Akatsuki Venus mission, with a personal focus on the telecommunications (TT&amp;C) subsystem. The analysis also covered attitude and orbit control.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">Systems Engineering</span>
-                    <span class="tag">TTMTC</span>
-                    <span class="tag">AOCS</span>
-                    <span class="tag">Team Lead</span>
+                <div class="project-description">
+                    My chapter reverse-sizes the X-band links in the worst case (Earth–Venus distance of 1.73 AU) for the science phase and for safe and recovery modes, covering modulation and coding, propagation and pointing losses, and system noise temperature. Every link meets the 3 dB E<sub>b</sub>/N<sub>0</sub> margin required by ECSS-E-ST-50-05C; the science downlink is the critical case, at 5.86 dB.
+                </div>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">Link Budget</span>
+                        <span class="tag">TT&amp;C</span>
+                        <span class="tag">ECSS</span>
+                        <span class="tag">Systems Engineering</span>
+                        <span class="tag">Team Lead</span>
+                    </div>
+                    <a href="https://github.com/samuelecerqua/akatsuki-ttc-analysis" class="text-link" target="_blank" rel="noopener">TT&amp;C chapter ↗</a>
                 </div>
             </div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Experimental Aerodynamics, Wind Tunnel (Team)</div>
+                    <div class="project-name">Spacecraft Attitude Dynamics and Control</div>
+                    <span class="project-grade">30/30 cum laude</span>
                 </div>
-                <div class="project-institution">Sapienza University of Rome</div>
+                <div class="project-institution">Politecnico di Milano · Team project</div>
                 <div class="project-description">
-                    Conducted wind tunnel testing of airfoil profiles and benchmarked the results against CFD software simulations for airfoil optimization (eligibility exam, not graded).
+                    Design and MATLAB/Simulink simulation of the attitude control system of a nadir-pointing GNSS microsatellite in MEO. The model includes sensor errors (horizon sensors, gyroscopes) and actuator errors (three-axis reaction wheels), linear closed-loop control, and detumbling and slew manoeuvres. Pointing accuracy and stability were validated through Monte Carlo analysis and documented in a 21-page technical report.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">Wind Tunnel</span>
-                    <span class="tag">CFD</span>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">Simulink</span>
+                        <span class="tag">GNC</span>
+                        <span class="tag">Monte Carlo</span>
+                    </div>
+                    <a href="https://github.com/samuelecerqua/spacecraft-attitude-control" class="text-link" target="_blank" rel="noopener">Report ↗</a>
                 </div>
             </div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Sleep-Quality Monitoring Wearable</div>
+                    <div class="project-name">Orbital Mechanics: Mission Design</div>
+                    <span class="project-grade">30/30 cum laude</span>
                 </div>
-                <div class="project-institution">Independent Project</div>
+                <div class="project-institution">Politecnico di Milano · Team project</div>
                 <div class="project-description">
-                    Designed a wearable device tracking heart rate, HRV and vital parameters during sleep to monitor and optimize sleep quality. Built around an ESP32-S3 mini integrating a MAX30102 PPG sensor and an MPU-6050 accelerometer over a shared I²C bus, with register-level drivers and TP4056 charging.
+                    Designed an interplanetary transfer from Mercury to asteroid 290999 with an Earth flyby, within 2030–2060 departure, flyby and arrival windows. A brute-force search over the three-dimensional time grid is out of reach on a standard computer, so we combined Particle Swarm Optimization with a coarse-to-fine strategy: a coarse grid reveals the pattern in the bodies’ geometry, which isolates a narrow time window that is then refined.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">Embedded</span>
-                    <span class="tag">ESP32-S3</span>
-                    <span class="tag">I²C Drivers</span>
-                    <span class="tag">Health</span>
+                <div class="project-description">
+                    Also designed a perturbed Earth orbit with a repeating ground track, modelling lunar third-body effects and Earth’s non-sphericity, and analysed unfiltered TLE data for two uncontrolled objects (METEOR 2-6 DE and COSMOS 862).
+                </div>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">Astrodynamics</span>
+                        <span class="tag">Optimisation</span>
+                        <span class="tag">TLE Analysis</span>
+                    </div>
+                    <a href="https://github.com/samuelecerqua/orbital-mechanics-mission-design" class="text-link" target="_blank" rel="noopener">Project ↗</a>
                 </div>
             </div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Sleep-Quantity Monitoring Device</div>
+                    <div class="project-name">Experimental Aerodynamics: Wind Tunnel Testing</div>
                 </div>
-                <div class="project-institution">Independent Project</div>
+                <div class="project-institution">Sapienza University of Rome · Team project</div>
                 <div class="project-description">
-                    Designed a solution to monitor sleep hours using an ESP32S, a BH1750 light sensor, Arduino, iPhone data and a local Wi-Fi server, housed in a self-3D-printed enclosure.
+                    Wind tunnel testing of airfoil profiles, with the measurements benchmarked against CFD simulations for airfoil optimisation.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">Arduino</span>
-                    <span class="tag">Sensors</span>
-                    <span class="tag">3D Printing</span>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">Wind Tunnel</span>
+                        <span class="tag">CFD</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="project-category-label reveal">Project management and finance</div>
+            <div class="project-category-label reveal">AI, business and finance</div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Project Management, Aeronautical and Space Sector</div>
+                    <div class="project-name">Requisita: AI Compliance Startup Concept</div>
+                    <span class="project-grade status">Ongoing</span>
+                </div>
+                <div class="project-institution">High-Tech Startups: Creating and Scaling Up, Politecnico di Milano · Team of 6</div>
+                <div class="project-description">
+                    AI-supported dual-use export-control classification for the European aerospace and defence supply chain, under Regulation (EU) 2021/821. Mentored by entrepreneurs, venture capitalists and business angels.
+                </div>
+                <ul class="project-list">
+                    <li>Responsible for industry outreach: a survey in four languages (Italian, English, French, German) and interviews with export-control managers at European space companies and industry associations.</li>
+                    <li>Turned user needs into requirements: outputs must cite the applicable rule, keep a decision history and be confirmed by an expert; confidential data needs an on-premise option.</li>
+                    <li>Designed the workflow: AI extracts and proposes, rule-based checks verify, a human expert signs off, every decision is logged, and the tool abstains when unsure.</li>
+                    <li>Market and competitor analysis, with pricing hypotheses derived from willingness-to-pay data.</li>
+                </ul>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">AI in Regulated Processes</span>
+                        <span class="tag">Export Control</span>
+                        <span class="tag">Requirements</span>
+                        <span class="tag">Market Analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-head">
+                    <div class="project-name">Project Management for Aerospace Applications</div>
                     <span class="project-grade">30/30</span>
                 </div>
-                <div class="project-institution">Politecnico di Milano</div>
+                <div class="project-institution">Politecnico di Milano · Team project</div>
                 <div class="project-description">
-                    Applied Earned Value Management to a real aerospace program (Leonardo M-346), analysing cost and schedule performance across 5 Cost Accounts with MS Project, Excel and PowerPoint, and evaluating a contractual change request.
+                    Applied Earned Value Management to a real aerospace programme, the Leonardo M-346: cost and schedule performance analysis across five cost accounts, and evaluation of a contractual change request.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">EVM</span>
-                    <span class="tag">MS Project</span>
-                    <span class="tag">Excel</span>
-                    <span class="tag">Cost Control</span>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">Earned Value Management</span>
+                        <span class="tag">MS Project</span>
+                        <span class="tag">Excel</span>
+                        <span class="tag">Cost Control</span>
+                    </div>
                 </div>
             </div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Capital Asset Pricing Model, Financial Research</div>
-                    <span class="project-grade">31/30</span>
+                    <div class="project-name">Financial Research: Capital Asset Pricing Model</div>
+                    <span class="project-grade">30/30 cum laude</span>
                 </div>
-                <div class="project-institution">Sapienza University of Rome</div>
+                <div class="project-institution">Sapienza University of Rome · Team research project</div>
                 <div class="project-description">
-                    Team research project producing a 20-page analysis covering CAPM theoretical foundations, applications and critical perspectives, with MATLAB regression analysis on U.S.-listed companies. Received the professor's commendation and the highest mark for rigor and depth of analysis.
+                    20-page analysis of the CAPM covering its theory, applications and critiques, with MATLAB regression analysis on listed companies. Received the professor’s commendation.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">MATLAB</span>
-                    <span class="tag">Econometrics</span>
-                    <span class="tag">Financial Research</span>
-                </div>
-            </div>
-
-            <div class="project-category-label reveal">Personal initiatives</div>
-
-            <div class="project-card reveal">
-                <div class="project-head">
-                    <div class="project-name">AI Business Receptionist</div>
-                </div>
-                <div class="project-institution">Independent Project</div>
-                <div class="project-description">
-                    Developed an AI-driven solution to the problem of lost customer calls for small businesses, automating the appointment booking process.
-                </div>
-                <div class="project-tags">
-                    <span class="tag">AI</span>
-                    <span class="tag">Automation</span>
-                    <span class="tag">Small Business</span>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">Econometrics</span>
+                        <span class="tag">Financial Research</span>
+                    </div>
                 </div>
             </div>
 
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">STEM+ Educational Initiative</div>
+                    <div class="project-name">AI Receptionist for Small Businesses</div>
+                    <span class="project-grade status">Ongoing</span>
                 </div>
-                <div class="project-institution">Co-founder, currently on hold</div>
+                <div class="project-institution">Independent project</div>
                 <div class="project-description">
-                    Co-founded a non-profit (APS) focused on STEM education for young people. Recruited a team of 12 participants and drafted all legal documentation, including articles of association and bylaws. Project paused due to team geographic dispersion.
+                    An AI receptionist that answers customer calls and automates appointment booking, so that small businesses stop losing calls, together with a workflow for implementing it.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">Non-profit</span>
-                    <span class="tag">Leadership</span>
-                    <span class="tag">STEM</span>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">AI</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag">Small Business</span>
+                    </div>
                 </div>
             </div>
 
+            <div class="project-category-label reveal">Embedded systems</div>
+
             <div class="project-card reveal">
                 <div class="project-head">
-                    <div class="project-name">Personal Long-Term Investing</div>
+                    <div class="project-name">Sleep-Monitoring Devices</div>
                 </div>
-                <div class="project-institution">Independent, since February 2022</div>
+                <div class="project-institution">Independent projects</div>
                 <div class="project-description">
-                    Long-term investing on a personal account since age 18.
+                    A wearable that tracks heart rate, heart-rate variability and other vital parameters during sleep. Built around an ESP32-S3 mini with a MAX30102 PPG sensor and an MPU-6050 accelerometer on a shared I²C bus, with register-level drivers and TP4056 battery charging.
                 </div>
-                <div class="project-tags">
-                    <span class="tag">Investing</span>
-                    <span class="tag">Financial Markets</span>
+                <div class="project-description">
+                    An earlier device measures sleep duration from an ESP32 with a BH1750 light sensor, combined with iPhone data through a local Wi-Fi server, in a self-designed 3D-printed enclosure.
+                </div>
+                <div class="project-footer">
+                    <div class="project-tags">
+                        <span class="tag">ESP32</span>
+                        <span class="tag">I²C Drivers</span>
+                        <span class="tag">Sensors</span>
+                        <span class="tag">3D Printing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Experience &amp; Leadership</h2>
+        </div>
+        <div class="exp-list">
+            <div class="exp-item reveal">
+                <div class="exp-date">Oct 2026 – present<span class="exp-location">Milan</span></div>
+                <div>
+                    <div class="exp-role">Business &amp; Finance, [R]overTech</div>
+                    <div class="exp-org">PoliSpace, student space association of Politecnico di Milano</div>
+                    <div class="exp-desc">Sponsorship and partnership development with companies and institutions for PoliSpace’s rover team, which competes in the European Rover Challenge.</div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-date">Current<span class="exp-location">Milan</span></div>
+                <div>
+                    <div class="exp-role">Founding Board Member, Board of Arbitrators</div>
+                    <div class="exp-org">ReThink, Politecnico di Milano chapter</div>
+                    <div class="exp-desc">Student association with chapters at several Italian universities, organising talks and debates with entrepreneurs, policymakers and academics.</div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-date">Oct 2022 – present<span class="exp-location">Italy</span></div>
+                <div>
+                    <div class="exp-role">Private Tutor in Mathematics, Statistics and Physics</div>
+                    <div class="exp-org">Self-employed</div>
+                    <div class="exp-desc">One-to-one lessons for secondary-school and university students, adapted to each student’s exam goals.</div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-date">Paused</div>
+                <div>
+                    <div class="exp-role">Co-founder</div>
+                    <div class="exp-org">STEM+, non-profit association (APS)</div>
+                    <div class="exp-desc">Co-founded a non-profit promoting STEM education for young people. Recruited a team of 12 and drafted all legal documentation, including the articles of association and bylaws.</div>
                 </div>
             </div>
         </div>
@@ -1044,79 +1296,95 @@
     <!-- SKILLS & CERTIFICATIONS -->
     <section id="skills">
         <div class="section-header reveal">
-            <span class="section-number">03</span>
-            <h2 class="section-title">Skills, Certifications &amp; Awards</h2>
+            <span class="section-number">04</span>
+            <h2 class="section-title">Skills, Certificates &amp; Honours</h2>
         </div>
 
         <div class="skills-grid reveal">
             <div class="skill-group">
-                <h3>Coding</h3>
+                <h3>Programming &amp; modelling</h3>
                 <ul class="skill-list">
-                    <li>MATLAB &amp; Simulink, Advanced</li>
-                    <li>LaTeX, Advanced</li>
-                    <li>Python, Intermediate</li>
+                    <li>MATLAB <span class="skill-level">· advanced</span></li>
+                    <li>Simulink &amp; Simscape</li>
+                    <li>Python <span class="skill-level">· intermediate</span></li>
+                    <li>LaTeX <span class="skill-level">· advanced</span></li>
                 </ul>
             </div>
             <div class="skill-group">
-                <h3>Project &amp; Analysis</h3>
+                <h3>Engineering methods</h3>
                 <ul class="skill-list">
-                    <li>Excel, Advanced</li>
-                    <li>MS Project, Intermediate-advanced</li>
-                    <li>Power BI</li>
+                    <li>RF signal processing and link budgets</li>
+                    <li>Attitude and orbit dynamics</li>
+                    <li>Estimation and Kalman filtering</li>
+                    <li>Monte Carlo analysis</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h3>Project, cost &amp; business</h3>
+                <ul class="skill-list">
+                    <li>Excel <span class="skill-level">· advanced</span></li>
+                    <li>MS Project <span class="skill-level">· intermediate–advanced</span></li>
+                    <li>PowerPoint</li>
+                    <li>Earned Value Management</li>
                 </ul>
             </div>
             <div class="skill-group">
                 <h3>Other tools</h3>
                 <ul class="skill-list">
-                    <li>Google Workspace, Advanced</li>
+                    <li>MSC Nastran / Femap</li>
                     <li>SolidWorks</li>
+                    <li>Google Workspace <span class="skill-level">· advanced</span></li>
                 </ul>
             </div>
         </div>
 
-        <div style="margin-top: 3.5rem;">
-            <h3 class="subsection-title reveal">Certifications</h3>
+        <div class="subsection">
+            <h3 class="subsection-title reveal">Certificates and training</h3>
             <div class="cert-grid">
                 <div class="cert-item reveal">
-                    <div class="cert-name">AI and Industry</div>
-                    <div class="cert-issuer">Università degli Studi di Brescia</div>
+                    <div class="cert-name">Fundamentals of Financial and Management Accounting</div>
+                    <div class="cert-issuer">Politecnico di Milano (POK)</div>
                 </div>
                 <div class="cert-item reveal">
-                    <div class="cert-name">Start-Up Bootcamp</div>
-                    <div class="cert-issuer">Politecnico di Milano</div>
+                    <div class="cert-name">Control and Replan Using Earned Value and Risk Management</div>
+                    <div class="cert-issuer">Politecnico di Milano (POK)</div>
                 </div>
                 <div class="cert-item reveal">
                     <div class="cert-name">Alternative Finance</div>
-                    <div class="cert-issuer">Politecnico di Milano</div>
+                    <div class="cert-issuer">Politecnico di Milano (POK), in partnership with the University of Manchester and Altfinator</div>
                 </div>
                 <div class="cert-item reveal">
-                    <div class="cert-name">Agile Project Management</div>
-                    <div class="cert-issuer">Politecnico di Milano</div>
+                    <div class="cert-name">Agile Project Management (AgilePM)</div>
+                    <div class="cert-issuer">Politecnico di Milano (POK)</div>
                 </div>
                 <div class="cert-item reveal">
-                    <div class="cert-name">Fundamentals of Financial and Management Accounting</div>
-                    <div class="cert-issuer">Politecnico di Milano</div>
+                    <div class="cert-name">AI and Industry</div>
+                    <div class="cert-issuer">University of Brescia</div>
                 </div>
                 <div class="cert-item reveal">
-                    <div class="cert-name">Control and Replan using Earned Value and Risk Management</div>
-                    <div class="cert-issuer">Politecnico di Milano</div>
+                    <div class="cert-name">Querying Economic Data</div>
+                    <div class="cert-issuer">University of Brescia</div>
+                </div>
+                <div class="cert-item reveal">
+                    <div class="cert-name">Start-Up Bootcamp</div>
+                    <div class="cert-issuer">Politecnico di Milano, 2025. Intensive course on business model validation, intellectual property, technology transfer and go-to-market strategy.</div>
                 </div>
             </div>
         </div>
 
-        <div style="margin-top: 3.5rem;">
-            <h3 class="subsection-title reveal">Awards &amp; competitions</h3>
+        <div class="subsection">
+            <h3 class="subsection-title reveal">Honours</h3>
             <div class="award-item reveal">
-                <div class="award-name">XXVIII Olympiad of Logical and Mathematical Games, National Finals</div>
-                <div class="award-detail">Gioiamathesis, accredited by the Italian Ministry of Education, 2018, 13–14 age category</div>
+                <div class="award-name">National Finals, XXVIII Olympiad of Logical and Mathematical Games</div>
+                <div class="award-detail">Gioiamathesis, accredited by the Italian Ministry of Education, 2018</div>
             </div>
         </div>
     </section>
 
     <!-- LANGUAGES -->
-    <section>
+    <section id="languages">
         <div class="section-header reveal">
-            <span class="section-number">04</span>
+            <span class="section-number">05</span>
             <h2 class="section-title">Languages</h2>
         </div>
         <div class="lang-grid reveal">
@@ -1127,54 +1395,52 @@
             </div>
             <div class="lang-item">
                 <div class="lang-name">English</div>
-                <div class="lang-level">C1, IELTS Academic 8.0/9.0</div>
+                <div class="lang-level">C1 · IELTS Academic 8.0/9.0</div>
                 <div class="lang-bar"><div class="lang-bar-fill" style="width: 88%"></div></div>
             </div>
             <div class="lang-item">
                 <div class="lang-name">French</div>
-                <div class="lang-level">B1, Working proficiency</div>
-                <div class="lang-bar"><div class="lang-bar-fill" style="width: 50%"></div></div>
+                <div class="lang-level">B2</div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width: 66%"></div></div>
             </div>
             <div class="lang-item">
                 <div class="lang-name">German</div>
-                <div class="lang-level">A1, Beginner</div>
+                <div class="lang-level">A1</div>
                 <div class="lang-bar"><div class="lang-bar-fill" style="width: 15%"></div></div>
-            </div>
-            <div class="lang-item">
-                <div class="lang-name">Spanish</div>
-                <div class="lang-level">A1, Beginner</div>
-                <div class="lang-bar"><div class="lang-bar-fill" style="width: 12%"></div></div>
             </div>
         </div>
     </section>
 
     <!-- INTERESTS -->
-    <section>
+    <section id="interests">
         <div class="section-header reveal">
-            <span class="section-number">05</span>
+            <span class="section-number">06</span>
             <h2 class="section-title">Interests &amp; Community</h2>
         </div>
         <div class="interests-flow reveal">
             <span class="interest-pill">Physics</span>
             <span class="interest-pill">Mathematics</span>
             <span class="interest-pill">Space Economy</span>
-            <span class="interest-pill">Financial Markets &amp; Investing</span>
+            <span class="interest-pill">Geopolitics</span>
             <span class="interest-pill">Entrepreneurship</span>
-            <span class="interest-pill">Oil Painting &amp; Visual Arts</span>
+            <span class="interest-pill">Financial Markets</span>
             <span class="interest-pill">Classical Culture</span>
+            <span class="interest-pill">Oil Painting &amp; Visual Arts</span>
             <span class="interest-pill">Reading</span>
         </div>
-        <p class="community-note reveal"><strong>Community:</strong> Regular blood donor with AVIS and ADSPEM.</p>
+        <p class="community-note reveal"><strong>Investing:</strong> long-term investor in financial markets since 2022, with a focus on macroeconomic and geopolitical risk.</p>
+        <p class="community-note reveal"><strong>Community:</strong> regular blood donor with AVIS and ADSPEM.</p>
     </section>
 
     <!-- CONTACT -->
     <div class="contact-section" id="contact">
-        <h2>Let's connect.</h2>
-        <p>Open to opportunities in space systems, mission analysis, consulting and venture building.</p>
+        <h2>Let’s connect.</h2>
+        <p>Available for internships from March 2027, and open to opportunities across the space sector, from engineering and telecommunications to programme management and the business of space.</p>
         <div class="contact-links">
             <a href="mailto:samuele.cerqua@gmail.com" class="contact-link">Email</a>
-            <a href="mailto:samuele.cerquaglia@mail.polimi.it" class="contact-link">PoliMi Email</a>
+            <a href="mailto:samuele.cerquaglia@mail.polimi.it" class="contact-link">University Email</a>
             <a href="https://www.linkedin.com/in/samuele-cerquaglia" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/samuelecerqua" class="contact-link" target="_blank" rel="noopener">GitHub</a>
             <!-- <a href="/cv.pdf" class="contact-link" target="_blank">Download CV</a> -->
         </div>
         <div class="footer-bottom">
@@ -1184,8 +1450,23 @@
 
     <script>
         // Nav scroll effect
+        const nav = document.getElementById('nav');
         window.addEventListener('scroll', () => {
-            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+
+        // Mobile menu
+        const menuButton = document.querySelector('.hamburger');
+        const navLinks = document.getElementById('nav-links');
+        menuButton.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            menuButton.setAttribute('aria-expanded', open);
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuButton.setAttribute('aria-expanded', 'false');
+            });
         });
 
         // Scroll reveal
@@ -1201,13 +1482,6 @@
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-links a').forEach(a => {
-            a.addEventListener('click', () => {
-                document.querySelector('.nav-links').classList.remove('open');
-            });
-        });
     </script>
 
 </body>
