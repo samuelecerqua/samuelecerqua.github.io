@@ -3,8 +3,8 @@
 **MSc Space Engineering** · Politecnico di Milano
 **BSc Aerospace Engineering** · Sapienza University of Rome
 
-Interested in the intersection of space technology, finance, and entrepreneurship.
+Space Economy and European Strategic Sovereignty.
 
- Milan, Italy
+Milan, Italy. samuele.cerquaglia@mail.polimi.it
  
 [Portfolio](https://samuelecerqua.github.io) | [LinkedIn](https://www.linkedin.com/in/samuele-cerquaglia)
